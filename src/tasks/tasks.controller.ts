@@ -40,8 +40,11 @@ export class TasksController {
   }
 
   @Delete('/:id')
-  deleteTask(@Param('id', ParseUUIDPipe) id: string): Promise<string> {
-    return this.tasksService.deleteTask(id);
+  deleteTask(
+    @Param('id', ParseUUIDPipe) id: string,
+    @GetUser() user: User,
+  ): Promise<string> {
+    return this.tasksService.deleteTask(id,user);
   }
 
   @Patch('/status')

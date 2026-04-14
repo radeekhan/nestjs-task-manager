@@ -29,8 +29,8 @@ export class TasksService {
     return this.taskRepository.createTask(createTaskDto, user);
   }
 
-  async deleteTask(id: string): Promise<string> {
-    const result = await this.taskRepository.delete(id);
+  async deleteTask(id: string, user: User): Promise<string> {
+    const result = await this.taskRepository.delete({ id, user });
     if (result.affected === 0) {
       throw new NotFoundException(`Task with ID "${id}" not found`);
     }
@@ -41,7 +41,7 @@ export class TasksService {
     updateTaskStatusDto: UpdateTaskStatusDto,
     user: User,
   ): Promise<Task> {
-    const task = await this.getTaskById(updateTaskStatusDto.id,user);
+    const task = await this.getTaskById(updateTaskStatusDto.id, user);
     task.status = updateTaskStatusDto.status;
     await this.taskRepository.save(task);
     return task;
