@@ -10,6 +10,7 @@ export class AuthCredentialsDto {
   @IsNotEmpty()
   @IsString()
   @MinLength(4)
+  @MaxLength(50)
   username: string;
   @IsNotEmpty()
   @IsString()

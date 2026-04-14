@@ -47,12 +47,13 @@ export class TasksController {
     return this.tasksService.deleteTask(id,user);
   }
 
-  @Patch('/status')
+  @Patch('/:id/status')
   updateTaskStatus(
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() updateTaskStatusDto: UpdateTaskStatusDto,
     @GetUser() user: User,
   ): Promise<Task> {
-    return this.tasksService.updateTaskStatus(updateTaskStatusDto, user);
+    return this.tasksService.updateTaskStatus(id, updateTaskStatusDto, user);
   }
 
   @Get()

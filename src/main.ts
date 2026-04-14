@@ -11,7 +11,8 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe());
   app.useGlobalFilters(new AllExceptionsFilter());
   app.useGlobalInterceptors(new TransformInterceptor());
-  const port = 3000;
+  app.enableShutdownHooks();
+  const port = process.env.PORT ?? 3000;
   await app.listen(port);
   logger.log(`Application listening on port ${port}`);
 }

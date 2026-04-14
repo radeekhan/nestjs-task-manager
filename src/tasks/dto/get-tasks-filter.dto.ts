@@ -1,4 +1,4 @@
-import { IsEnum, IsOptional, IsString } from 'class-validator';
+import { IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
 import { TaskStatus } from '../task-status.enum';
 
 export class GetTasksFilterDto {
@@ -8,5 +8,6 @@ export class GetTasksFilterDto {
 
   @IsOptional()
   @IsString()
+  @MaxLength(100)
   search?: string;
 }

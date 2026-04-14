@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { DataSource, Repository } from 'typeorm';
 import { Task } from './task.entity';
 import { TaskStatus } from './task-status.enum';
@@ -24,17 +24,13 @@ export class TaskRepository extends Repository<Task> {
     return task;
   }
 
-  async removeTask(id: string): Promise<void> {
-    await this.delete(id);
-  }
-
   async getTasks(
     getTasksFilterDto: GetTasksFilterDto,
     user: User,
   ): Promise<Task[]> {
     const { status, search } = getTasksFilterDto;
     const query = this.createQueryBuilder('task');
-    query.where({ user });
+    query.where({ user: { id: user.id } });
     if (status) {
       query.andWhere('task.status = :status', { status });
     }
@@ -45,11 +41,6 @@ export class TaskRepository extends Repository<Task> {
         { search: `%${search}%` },
       );
     }
-    const tasks = await query.getMany();
-    if (tasks.length === 0) {
-      throw new NotFoundException('No tasks found matching the criteria');
-    }
-
-    return tasks;
+    return query.getMany();
   }
 }

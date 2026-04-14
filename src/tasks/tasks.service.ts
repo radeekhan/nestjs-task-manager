@@ -18,7 +18,9 @@ export class TasksService {
   }
 
   async getTaskById(id: string, user: User): Promise<Task> {
-    const found = await this.taskRepository.findOne({ where: { id, user } });
+    const found = await this.taskRepository.findOne({
+      where: { id, user: { id: user.id } },
+    });
     if (!found) {
       throw new NotFoundException(`Task with ID "${id}" not found`);
     }
@@ -30,7 +32,10 @@ export class TasksService {
   }
 
   async deleteTask(id: string, user: User): Promise<string> {
-    const result = await this.taskRepository.delete({ id, user });
+    const result = await this.taskRepository.delete({
+      id,
+      user: { id: user.id },
+    });
     if (result.affected === 0) {
       throw new NotFoundException(`Task with ID "${id}" not found`);
     }
@@ -38,10 +43,11 @@ export class TasksService {
   }
 
   async updateTaskStatus(
+    id: string,
     updateTaskStatusDto: UpdateTaskStatusDto,
     user: User,
   ): Promise<Task> {
-    const task = await this.getTaskById(updateTaskStatusDto.id, user);
+    const task = await this.getTaskById(id, user);
     task.status = updateTaskStatusDto.status;
     await this.taskRepository.save(task);
     return task;
